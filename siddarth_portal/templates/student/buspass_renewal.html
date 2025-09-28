@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Pass Renewal - Siddharth Institutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Student Portal</h3>
+                <p>Welcome, {{ session['student_name'] }}</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('student_dashboard') }}" class="nav-item">
+                    <i class="icon">🏠</i> Home
+                </a>
+                <a href="{{ url_for('student_services') }}" class="nav-item active">
+                    <i class="icon">📋</i> Services
+                </a>
+                <a href="{{ url_for('my_applications') }}" class="nav-item">
+                    <i class="icon">📄</i> My Applications
+                </a>
+                <a href="{{ url_for('student_profile') }}" class="nav-item">
+                    <i class="icon">👤</i> Profile
+                </a>
+                <a href="{{ url_for('student_logout') }}" class="nav-item logout">
+                    <i class="icon">🚪</i> Logout
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Bus Pass Renewal</h1>
+            </div>
+            
+            <div class="form-container">
+                <form method="POST" action="">
+                    <div class="form-group">
+                        <label for="student_name">Student Name</label>
+                        <input type="text" id="student_name" name="student_name" value="{{ session['student_name'] }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="roll_number">Roll Number</label>
+                        <input type="text" id="roll_number" name="roll_number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="course_college">Course & College</label>
+                        <input type="text" id="course_college" name="course_college" placeholder="e.g., B.Tech CSE - Siddharth Institute of Engineering & Technology" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="previous_pass_id">Existing Pass Number</label>
+                        <input type="text" id="previous_pass_id" name="previous_pass_id" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="renewal_duration">Renewal Duration</label>
+                        <select id="renewal_duration" name="renewal_duration" required>
+                            <option value="">Select Duration</option>
+                            <option value="1month">1 Month</option>
+                            <option value="3months">3 Months</option>
+                            <option value="6months">6 Months</option>
+                            <option value="1year">1 Year</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="travel_from">Travel From</label>
+                        <input type="text" id="travel_from" name="travel_from" placeholder="Starting location" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bus_number">Bus Number</label>
+                        <input type="text" id="bus_number" name="bus_number" placeholder="e.g., AP16Z1234" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="seat_number">Seat Number (Optional)</label>
+                        <input type="text" id="seat_number" name="seat_number" placeholder="e.g., A12">
+                    </div>
+                    
+                    <!-- Hidden date field -->
+                    <input type="hidden" name="date" value="{{ date.today() }}">
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Renewal</button>
+                        <a href="{{ url_for('buspass_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

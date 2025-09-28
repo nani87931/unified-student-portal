@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Siddharth Institutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Center align services with improved styling */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .dashboard-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .services-wrapper {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            align-items: stretch;
+            padding: 0 1rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            width: 300px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .service-card:hover::before {
+            transform: translateY(0);
+        }
+        
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .service-card p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .services-grid {
+                gap: 1.5rem;
+            }
+            .service-card {
+                width: 280px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .services-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .service-card {
+                width: 90%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Student Portal</h3>
+                <p>Welcome, {{ session['student_name'] }}</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('student_dashboard') }}" class="nav-item">
+                    <i class="icon">🏠</i> Home
+                </a>
+                <a href="{{ url_for('student_services') }}" class="nav-item active">
+                    <i class="icon">📋</i> Services
+                </a>
+                <a href="{{ url_for('my_applications') }}" class="nav-item">
+                    <i class="icon">📄</i> My Applications
+                </a>
+                <a href="{{ url_for('student_profile') }}" class="nav-item">
+                    <i class="icon">👤</i> Profile
+                </a>
+                <a href="{{ url_for('student_logout') }}" class="nav-item logout">
+                    <i class="icon">🚪</i> Logout
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Available Services</h1>
+            </div>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <div class="services-wrapper">
+                <div class="services-grid">
+                    <a href="{{ url_for('bonafide_certificate') }}" class="service-card">
+                        <i class="service-icon">📜</i>
+                        <h3>Bonafide Certificate</h3>
+                        <p>Apply for bonafide certificate for various purposes</p>
+                    </a>
+                    
+                    <a href="{{ url_for('buspass_dashboard') }}" class="service-card">
+                        <i class="service-icon">🚌</i>
+                        <h3>Bus Pass Application</h3>
+                        <p>Apply for new bus pass or renewal</p>
+                    </a>
+                    
+                    <a href="{{ url_for('exam_application') }}" class="service-card">
+                        <i class="service-icon">📝</i>
+                        <h3>Exam Application</h3>
+                        <p>Apply for examinations</p>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

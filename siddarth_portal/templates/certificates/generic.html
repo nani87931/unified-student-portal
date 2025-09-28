@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ application.application_type }}</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+        }
+        body {
+            font-family: 'Times New Roman', serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 36px;
+            color: #000080;
+        }
+        .header h2 {
+            margin: 10px 0;
+            font-size: 24px;
+        }
+        .content {
+            margin: 40px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .details-table {
+            margin: 20px 0;
+            width: 100%;
+        }
+        .details-table td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        .details-table td:first-child {
+            font-weight: bold;
+            width: 200px;
+        }
+        .footer {
+            margin-top: 100px;
+            text-align: right;
+        }
+        .signature-line {
+            border-top: 2px solid #000;
+            width: 200px;
+            margin: 60px 0 10px auto;
+        }
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn no-print" onclick="window.print()">Print/Save as PDF</button>
+    
+    <div class="header">
+        <h1>SIDDHARTH INSTITUTIONS</h1>
+        <h2>{{ application.application_type.upper() }}</h2>
+        <p>Affiliated to JNTU | Approved by AICTE</p>
+    </div>
+    
+    <div class="content">
+        <p>Date: {{ date.strftime('%B %d, %Y') }}</p>
+        
+        <p>This is to certify that <strong>{{ application.name }}</strong>, 
+        Roll No: <strong>{{ application.student_id }}</strong> from 
+        <strong>{{ application.department }}</strong> department has applied for 
+        {{ application.application_type }}.</p>
+        
+        <h3>Application Details:</h3>
+        <table class="details-table">
+            {% for key, value in details.items() %}
+            <tr>
+                <td>{{ key.replace('_', ' ').title() }}:</td>
+                <td>
+                    {% if value is iterable and value is not string %}
+                        {{ value|join(', ') }}
+                    {% else %}
+                        {{ value }}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        
+        <p>This certificate is issued after due verification and approval by the concerned authorities.</p>
+    </div>
+    
+    <div class="footer">
+        <div class="signature-line"></div>
+        <p>Authorized Signatory<br>Siddharth Institutions</p>
+    </div>
+    
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

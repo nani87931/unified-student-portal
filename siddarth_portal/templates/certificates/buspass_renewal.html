@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Pass Renewal</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+        }
+        body {
+            font-family: 'Times New Roman', serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            position: relative;
+        }
+        .watermark {
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            opacity: 0.1;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .watermark img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+        }
+        .pass-container {
+            width: 450px;
+            margin: 50px auto;
+            border: 3px solid #000;
+            padding: 0;
+        }
+        .header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .header h3 {
+            margin: 5px 0 0 0;
+            font-size: 18px;
+        }
+        .renewal-stamp {
+            background: #1a237e;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            letter-spacing: 2px;
+        }
+        .body {
+            padding: 20px;
+        }
+        .detail-row {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .label {
+            font-weight: bold;
+            display: inline-block;
+            width: 140px;
+        }
+        .footer {
+            text-align: right;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        .footer img {
+            max-width: 120px;
+            max-height: 50px;
+            margin-bottom: 5px;
+        }
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark">
+        <img src="{{ url_for('static', filename='images/college_logo.png') }}" alt="College Logo">
+    </div>
+    
+    <button class="download-btn no-print" onclick="window.print()">Print/Save as PDF</button>
+    
+    <div class="pass-container">
+        <div class="header">
+            <h2>SIDDHARTH INSTITUTIONS</h2>
+            <h3>BUS PASS RENEWAL</h3>
+        </div>
+        
+        <div class="renewal-stamp">RENEWED</div>
+        
+        <div class="body">
+            <div class="detail-row">
+                <span class="label">Date:</span>
+                <span>{{ details.date }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Student Name:</span>
+                <span>{{ details.student_name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Roll Number:</span>
+                <span>{{ details.roll_number }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Course & College:</span>
+                <span>{{ details.course_college }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Previous Pass ID:</span>
+                <span>{{ details.previous_pass_id }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Travel From:</span>
+                <span>{{ details.travel_from }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Bus Number:</span>
+                <span>{{ details.bus_number }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Seat Number:</span>
+                <span>{{ details.seat_number if details.seat_number else 'N/A' }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Renewal Duration:</span>
+                <span>{{ details.renewal_duration }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Valid Until:</span>
+                <span style="color: #d32f2f; font-weight: bold;">{{ validity_date }}</span>
+            </div>
+            
+            <div class="footer">
+                <img src="{{ url_for('static', filename='images/principal_signature.png') }}" alt="Authorized Signature">
+                <p>Authorized Signature</p>
+                <p>Siddharth Institutions</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

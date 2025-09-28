@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Dashboard - Siddharth Institutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <style>
+        /* Modal styling */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0; top: 0; width: 100%; height: 100%;
+            overflow: auto; background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 500px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: black;
+        }
+        .info-row {
+            margin: 8px 0;
+            display: flex;
+        }
+        .label {
+            flex: 1;
+            font-weight: 600;
+        }
+        .value {
+            flex: 2;
+        }
+        .error {
+            color: red;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="dashboard-page">
+    <div class="admin-dashboard">
+        <header class="admin-header">
+            <h1>Admin Dashboard</h1>
+            <div class="header-actions">
+                <span>Welcome, {{ session['admin_user'] }}</span>
+                <a href="{{ url_for('admin_logout') }}" class="btn btn-small btn-secondary">Logout</a>
+            </div>
+        </header>
+        
+        <main class="admin-main">
+            <h2>Exam Cell Approved Applications</h2>
+            
+            <div class="table-container">
+                <table class="applications-table">
+                    <thead>
+                        <tr>
+                            <th>Service Type</th>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Details</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app in applications %}
+                        <tr id="app-{{ app.id }}">
+                            <td>{{ app.application_type }}</td>
+                            <td>{{ app.student_id }}</td>
+                            <td>{{ app.student_name }}</td>
+                            <td>
+                                <!-- Pass student_id to fetchStudentDetails -->
+                                <button onclick="fetchStudentDetails('{{ app.student_id }}')" class="btn btn-small">View</button>
+                            </td>
+                            <td>
+                                <span class="status-badge status-{{ app.status }}">{{ app.status.replace('_', ' ').title() }}</span>
+                            </td>
+                            <td>
+                                <button onclick="handleAction({{ app.id }}, 'approve', 'admin')" class="btn btn-small btn-success">Approve</button>
+                                <button onclick="handleAction({{ app.id }}, 'reject', 'admin')" class="btn btn-small btn-danger">Reject</button>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center">No pending applications</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Student Details</h3>
+            <div id="detailsContent">Loading...</div>
+        </div>
+    </div>
+
+    <script>
+        // Modal elements
+        const modal = document.getElementById('detailsModal');
+        const detailsContent = document.getElementById('detailsContent');
+        const spanClose = modal.querySelector('.close');
+
+        // Fetch and display student details
+        function fetchStudentDetails(studentId) {
+            detailsContent.innerHTML = 'Loading...';
+            fetch(`/admin/get_student/${studentId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        detailsContent.innerHTML = `<p class="error">${data.error}</p>`;
+                    } else {
+                        detailsContent.innerHTML = `
+                            <div class="info-row">
+                                <span class="label">Student ID:</span>
+                                <span class="value">${data.student_id}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Name:</span>
+                                <span class="value">${data.name}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Email:</span>
+                                <span class="value">${data.email}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Phone:</span>
+                                <span class="value">${data.phone}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Department:</span>
+                                <span class="value">${data.department}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Year:</span>
+                                <span class="value">Year ${data.year}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Section:</span>
+                                <span class="value">${data.section}</span>
+                            </div>
+                        `;
+                    }
+                    modal.style.display = 'block';
+                })
+                .catch(err => {
+                    detailsContent.innerHTML = '<p class="error">Failed to fetch student details.</p>';
+                    modal.style.display = 'block';
+                    console.error(err);
+                });
+        }
+
+        // Close modal on clicking X
+        spanClose.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        // Close modal on clicking outside modal content
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Stub for handleAction - you can keep your existing logic here
+        function handleAction(appId, action, role) {
+            // Example: ajax call to /admin/action or other role-based endpoints
+            fetch(`/admin/action/${appId}/${action}`, { method: 'GET' })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(`Application ${action}d successfully.`);
+                        // Optionally, reload or update UI
+                        location.reload();
+                    } else {
+                        alert('Action failed: ' + (data.error || 'Unknown error'));
+                    }
+                })
+                .catch(() => alert('Failed to perform action.'));
+        }
+    </script>
+</body>
+</html>

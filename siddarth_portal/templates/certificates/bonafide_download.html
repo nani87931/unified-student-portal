@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bonafide Certificate - Download</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+        }
+        body {
+            font-family: 'Times New Roman', serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+        .header-content {
+            flex: 1;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 36px;
+            color: #000080;
+        }
+        .header h2 {
+            margin: 10px 0;
+            font-size: 24px;
+        }
+        .certificate-no {
+            text-align: right;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .content {
+            margin: 40px 0;
+            font-size: 18px;
+            line-height: 2;
+            text-align: justify;
+        }
+        .footer {
+            margin-top: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .signature {
+            text-align: center;
+        }
+        .signature-line {
+            border-top: 2px solid #000;
+            width: 200px;
+            margin: 60px auto 10px;
+        }
+        .signature img {
+            max-width: 150px;
+            max-height: 60px;
+            margin-bottom: 5px;
+        }
+        .qr-code {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+        .qr-code img {
+            width: 100px;
+            height: 100px;
+        }
+        .qr-code p {
+            font-size: 10px;
+            margin-top: 5px;
+        }
+        .download-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="download-message no-print" id="downloadMessage">
+        <h3>Preparing your certificate...</h3>
+        <p>The download will start automatically</p>
+    </div>
+    
+    <div class="certificate-no">
+        Certificate No: SIDD/{{ date.year }}/{{ "%05d"|format(application.id) }}
+    </div>
+    
+    <div class="header">
+        <img src="{{ url_for('static', filename='images/college_logo.png') }}" alt="College Logo" class="logo">
+        <div class="header-content">
+            <h1>SIDDHARTH INSTITUTIONS</h1>
+            <h2>BONAFIDE CERTIFICATE</h2>
+            <p>Affiliated to JNTU | Approved by AICTE</p>
+        </div>
+    </div>
+    
+    <div class="content">
+        <p>Date: {{ date.strftime('%B %d, %Y') }}</p>
+        
+        <p>This is to certify that <strong>{{ application.name }}</strong>, 
+        Roll No: <strong>{{ application.student_id }}</strong> is a bonafide student of 
+        <strong>Siddharth Institutions</strong>.</p>
+        
+        <p>He/She is studying in <strong>{{ application.year }}</strong> year 
+        <strong>{{ application.department }}</strong> during the academic year 
+        {{ date.year }}-{{ date.year + 1 }}.</p>
+        
+        <p>This certificate is issued for the purpose of <strong>{{ details.purpose }}</strong>.</p>
+        
+        <p>This certificate is issued on the request of the student and the information 
+        furnished above is correct as per the college records.</p>
+    </div>
+    
+    <div class="footer">
+        <div class="signature" style="margin-left: auto;">
+            <img src="{{ url_for('static', filename='images/principal_signature.png') }}" alt="Principal Signature">
+            <div class="signature-line"></div>
+            <p>Principal</p>
+        </div>
+    </div>
+    
+    <div class="qr-code">
+        <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code">
+        <p>Scan to verify certificate</p>
+    </div>
+    
+    <script>
+        // Auto-download the certificate when page loads
+        window.onload = function() {
+            // Hide download message after 2 seconds
+            setTimeout(function() {
+                document.getElementById('downloadMessage').style.display = 'none';
+                // Trigger print dialog (save as PDF)
+                window.print();
+            }, 2000);
+        }
+        
+        // Optional: Close window after print dialog
+        window.onafterprint = function() {
+            // You can add a message or redirect here
+            alert('Certificate downloaded successfully!');
+        }
+    </script>
+</body>
+</html>

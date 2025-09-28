@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Siddharth Institutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Student Portal</h3>
+                <p>Welcome, {{ session['student_name'] }}</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('student_dashboard') }}" class="nav-item">
+                    <i class="icon">🏠</i> Home
+                </a>
+                <a href="{{ url_for('student_services') }}" class="nav-item">
+                    <i class="icon">📋</i> Services
+                </a>
+                <a href="{{ url_for('my_applications') }}" class="nav-item">
+                    <i class="icon">📄</i> My Applications
+                </a>
+                <a href="{{ url_for('student_profile') }}" class="nav-item active">
+                    <i class="icon">👤</i> Profile
+                </a>
+                <a href="{{ url_for('student_logout') }}" class="nav-item logout">
+                    <i class="icon">🚪</i> Logout
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Profile Management</h1>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-card">
+                    <h3>Student Information</h3>
+                    <div class="profile-info">
+                        <div class="info-row">
+                            <span class="label">Student ID:</span>
+                            <span class="value">{{ student.student_id }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Name:</span>
+                            <span class="value">{{ student.name }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Email:</span>
+                            <span class="value">{{ student.email }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Phone:</span>
+                            <span class="value">{{ student.phone }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Department:</span>
+                            <span class="value">{{ student.department }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Year:</span>
+                            <span class="value">Year {{ student.year }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Section:</span>
+                            <span class="value">{{ student.section }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

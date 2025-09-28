@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddharth Institutions - Student Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="index-page">
+    <div class="overlay">
+        <div class="container">
+            <h1>Siddharth Institute of Engineering and Technology</h1>
+            <h1>Unified Student Services & Certification Portal</h1>
+            
+            <div class="portal-buttons">
+                <a href="{{ url_for('student_login') }}" class="portal-btn student-btn">
+                    <span>Student Portal 👨‍🎓</span>
+                </a>
+                <a href="{{ url_for('examcell_login') }}" class="portal-btn examcell-btn">
+                    <span>Exam Cell 📝</span>
+                </a>
+                <a href="{{ url_for('admin_login') }}" class="portal-btn admin-btn">
+                    <span>Admin 👨‍💼</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

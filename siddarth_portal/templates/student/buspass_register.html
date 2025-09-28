@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Pass Registration - Siddharth Institutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .photo-upload-container {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed #ddd;
+            border-radius: 5px;
+            text-align: center;
+            background: #f9f9f9;
+        }
+        .photo-preview {
+            max-width: 200px;
+            max-height: 250px;
+            margin: 20px auto;
+            display: none;
+        }
+        .photo-preview img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            top: 0;
+            right: 0;
+            margin: 0;
+            padding: 0;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0;
+            filter: alpha(opacity=0);
+            height: 100%;
+            width: 100%;
+        }
+        .file-input-label {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .file-input-label:hover {
+            background: #5a5fde;
+        }
+    </style>
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Student Portal</h3>
+                <p>Welcome, {{ session['student_name'] }}</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('student_dashboard') }}" class="nav-item">
+                    <i class="icon">🏠</i> Home
+                </a>
+                <a href="{{ url_for('student_services') }}" class="nav-item active">
+                    <i class="icon">📋</i> Services
+                </a>
+                <a href="{{ url_for('my_applications') }}" class="nav-item">
+                    <i class="icon">📄</i> My Applications
+                </a>
+                <a href="{{ url_for('student_profile') }}" class="nav-item">
+                    <i class="icon">👤</i> Profile
+                </a>
+                <a href="{{ url_for('student_logout') }}" class="nav-item logout">
+                    <i class="icon">🚪</i> Logout
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Bus Pass Registration</h1>
+            </div>
+            
+            <div class="form-container">
+                <form method="POST" action="" enctype="multipart/form-data" id="busPassForm">
+                    <div class="photo-upload-container">
+                        <h3>Upload Profile Photo</h3>
+                        <p class="file-info">Please upload a recent passport-size photograph</p>
+                        
+                        <div class="photo-preview" id="photoPreview">
+                            <img id="previewImage" src="" alt="Preview">
+                        </div>
+                        
+                        <div class="file-input-wrapper">
+                            <button type="button" class="file-input-label">
+                                <i class="icon">📷</i> Choose Photo
+                            </button>
+                            <input type="file" 
+                                   id="profile_photo" 
+                                   name="profile_photo" 
+                                   accept="image/*" 
+                                   required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="applicant_name">Name of the Applicant</label>
+                            <input type="text" id="applicant_name" name="applicant_name" value="{{ session['student_name'] }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="roll_number">Roll Number</label>
+                            <input type="text" id="roll_number" name="roll_number" value="{{ session['student_id'] }}" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date_of_birth">Date of Birth</label>
+                            <input type="date" id="date_of_birth" name="date_of_birth" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="academic_year">Academic Year</label>
+                            <input type="text" id="academic_year" name="academic_year" placeholder="e.g., 2023-2024" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="course">Course</label>
+                            <input type="text" id="course" name="course" placeholder="e.g., B.Tech Computer Science" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Year</label>
+                            <select id="year" name="year" required>
+                                <option value="">Select Year</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" rows="3" placeholder="Enter your complete address" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="boarding_point">Boarding Point</label>
+                        <input type="text" id="boarding_point" name="boarding_point" placeholder="Enter your boarding point" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="route">Bus Route</label>
+                        <select id="route" name="route" required>
+                            <option value="">Select Route</option>
+                            <option value="route1">Route 1: Srikalahasti - College</option>
+                            <option value="route2">Route 2: Tirupati -  College</option>
+                            <option value="route3">Route 3: Nagari-  College</option>
+                            <option value="route4">Route 4: Satyavedu -  College</option>
+                            <option value="route5">Route 5: Chittoor -  College</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="duration">Duration</label>
+                        <select id="duration" name="duration" required>
+                            <option value="">Select Duration</option>
+                            <option value="1month">1 Month</option>
+                            <option value="3months">3 Months</option>
+                            <option value="6months">6 Months</option>
+                            <option value="1year">1 Year</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Application</button>
+                        <a href="{{ url_for('buspass_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        const fileInput = document.getElementById('profile_photo');
+        const preview = document.getElementById('photoPreview');
+        const previewImage = document.getElementById('previewImage');
+        
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
